@@ -33,7 +33,27 @@
  časovna zahtevnost funkcije?
 [*----------------------------------------------------------------------------*)
 
-let min_and_rest _ = ()
+let min_and_rest sez =
+  let rec najmanjsi s =
+    match s with
+    | [] -> failwith "Ni najmanjsega."
+    | [x] -> x
+    | x :: xs -> 
+        let minimalni = najmanjsi xs in
+        min x minimalni
+
+  in
+  let rec odstrani el sez =
+    match sez with
+    | [] -> []
+    | x :: xs -> if x = el then xs else x :: odstrani el xs
+  
+  in
+  match sez with
+  | [] -> None
+  | x :: xs -> let min = najmanjsi sez in
+                Some (min, odstrani min sez)
+
 
 let primer_min_and_rest = min_and_rest [3; 1; 2; 1]
 (* val primer_min_and_rest : (int * int list) option = Some (1, [3; 2; 1]) *)
@@ -45,7 +65,13 @@ let primer_min_and_rest = min_and_rest [3; 1; 2; 1]
  Namig: Uporabite funkcijo `min_and_rest` iz prejšnje naloge.
 [*----------------------------------------------------------------------------*)
 
-let selection_sort _ = ()
+let selection_sort sez =
+  let rec aux sorted unsorted =
+    match min_and_rest unsorted with
+    | None -> List.rev sorted
+    | Some (m, unsorted') -> aux (m :: sorted) unsorted'
+
+  in aux [] sez
 
 let primer_selection_sort = selection_sort [3; 2; 5; 9; 1; 7; 4; 3]
 (* val primer_selection_sort : int list = [1; 2; 3; 3; 4; 5; 7; 9] *)
@@ -76,7 +102,10 @@ let primer_selection_sort = selection_sort [3; 2; 5; 9; 1; 7; 4; 3]
  na mestu in vrne naj `unit`.
 [*----------------------------------------------------------------------------*)
 
-let swap _ _ _ = ()
+let swap a i j =
+  let t = a.(i) in
+  a.(i) <- a.(j);
+  a.(j) <- t
 
 let primer_swap =
   let test = [|0; 1; 2; 3; 4|] in
@@ -89,7 +118,13 @@ let primer_swap =
  `a` med indeksoma `lower` in `upper` (oba indeksa sta vključena).
 [*----------------------------------------------------------------------------*)
 
-let index_min _ _ _ = ()
+let index_min a lower upper =
+  let rec aux i min_i =
+    if i > upper then min_i
+    else if a.(i) < a.(min_i) then aux (i+1) i
+    else aux (i+1) min_i
+
+  in aux (lower+1) lower
 
 let primer_index_min = index_min [|0; 2; 9; 3; 6|] 2 4
 (* val primer_index_min : int = 3 *)
