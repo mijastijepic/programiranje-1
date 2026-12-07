@@ -186,22 +186,34 @@ class Sudoku:
 
     def ni_v_vrstici(self, vrstica: int, stevilka: int) -> bool:
         """Vrne True, če se `stevilka` še NE pojavi v dani vrstici."""
-        stevilka in self.vrstica(vrstica)
+
+        return not (stevilka in self.vrstica(vrstica))
+
 
     def ni_v_stolpcu(self, stolpec: int, stevilka: int) -> bool:
         """Vrne True, če se `stevilka` še NE pojavi v danem stolpcu."""
-        stevilka in self.stolpec(stolpec)
+
+        return not (stevilka in self.stolpec(stolpec))
+
 
     def ni_v_skatli(self, skatla: int, stevilka: int) -> bool:
         """Vrne True, če se `stevilka` še NE pojavi v dani škatli (0-8).
         Namig: `self.polja_v_skatli(skatla)`."""
-        raise NotImplementedError()
+
+        return (stevilka not in self.skatla(skatla))
+
 
     def lahko_postavim(self, vrstica: int, stolpec: int, stevilka: int) -> bool:
         """Vrne True, če lahko `stevilka` postavimo na (prazno) mesto
         (vrstica, stolpec), ne da bi kršili pravila.
         Namig: `self.stevilka_skatle(vrstica, stolpec)`."""
-        raise NotImplementedError()
+
+        skatla = self.stevilka_skatle(vrstica, stolpec)
+        return (self.ni_v_vrstici(vrstica, stevilka) and
+                self.ni_v_stolpcu(stolpec, stevilka) and
+                self.ni_v_skatli(skatla, stevilka))
+
+
 
     # --- 2. naloga: kandidati -------------------------------------------------
 
