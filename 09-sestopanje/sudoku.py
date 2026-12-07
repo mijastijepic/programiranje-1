@@ -186,11 +186,11 @@ class Sudoku:
 
     def ni_v_vrstici(self, vrstica: int, stevilka: int) -> bool:
         """Vrne True, če se `stevilka` še NE pojavi v dani vrstici."""
-        raise NotImplementedError()
+        stevilka in self.vrstica(vrstica)
 
     def ni_v_stolpcu(self, stolpec: int, stevilka: int) -> bool:
         """Vrne True, če se `stevilka` še NE pojavi v danem stolpcu."""
-        raise NotImplementedError()
+        stevilka in self.stolpec(stolpec)
 
     def ni_v_skatli(self, skatla: int, stevilka: int) -> bool:
         """Vrne True, če se `stevilka` še NE pojavi v dani škatli (0-8).
